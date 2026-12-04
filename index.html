@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English Lessons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{--bg:#f6f7f4;--surface:#fff;--fg:#1d2420;--muted:#5d6862;--line:#dde2dc;--a1:#2f7d5b;--a2:#2b62a3;--b1:#a2442f;--sp:#1d2bd8;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#141917;--surface:#1c2320;--fg:#e8ede9;--muted:#9aa69f;--line:#2e3833;--a1:#6cc39b;--a2:#7aa8e6;--b1:#e88a72;--sp:#8f99ff;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,16px) 64px}
+h1,h2{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px)}
+.sub{color:var(--muted);margin:10px 0 36px;max-width:60ch}
+.list{display:grid;gap:16px}
+.item{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:14px;padding:clamp(18px,3vw,26px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:center}
+.item h2{font-size:clamp(22px,3vw,28px)}
+.item p{margin:4px 0 0;color:var(--muted)}
+.go{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:10px;background:var(--c);color:var(--bg);font-weight:700;text-decoration:none;white-space:nowrap}
+.go:focus-visible,.lv a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.lv{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.lv a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);color:var(--fg);text-decoration:none;font-weight:700}
+.lv a small{font-weight:400;color:var(--muted)}
+.lv a:hover{border-color:var(--c)}
+.url{font-size:14px;color:var(--muted);word-break:break-all}
+footer{margin-top:40px;color:var(--muted);font-size:15px}
+@media(max-width:600px){.item{grid-template-columns:minmax(0,1fr)}.go{justify-content:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>English lessons</h1>
+  <p class="sub">Ready-to-teach classes with vocabulary, exercises and speaking practice. The classes for Chinese learners show the Chinese and pinyin beside every word.</p>
+
+  <div class="list">
+    <section class="item" style="--c:var(--a1)">
+      <div>
+        <h2>English for Chinese learners: A1, A2, B1</h2>
+        <p>Three 50-minute classes: food and drinks, shopping and prices, travel problems. A1 and A2 include vocabulary with pinyin, exercises, a 1-hour practice session and a quiz.</p>
+      </div>
+      <a class="go" href="https://utsavkatwal668-spec.github.io/english-lessons/">Open classes</a>
+      <div class="lv">
+        <a href="https://utsavkatwal668-spec.github.io/english-lessons/#a1" style="--c:var(--a1)">A1 <small>Food &amp; drinks</small></a>
+        <a href="https://utsavkatwal668-spec.github.io/english-lessons/#a2" style="--c:var(--a2)">A2 <small>Shopping &amp; prices</small></a>
+        <a href="https://utsavkatwal668-spec.github.io/english-lessons/#b1" style="--c:var(--b1)">B1 <small>Travel problems</small></a>
+        <a href="https://utsavkatwal668-spec.github.io/english-lessons/#a1-exer" style="--c:var(--a1)">A1 exercises</a>
+        <a href="https://utsavkatwal668-spec.github.io/english-lessons/#a2-exer" style="--c:var(--a2)">A2 exercises</a>
+      </div>
+    </section>
+
+    <section class="item" style="--c:var(--sp)">
+      <div>
+        <h2>Speaking and fluency coaching</h2>
+        <p>A 60-minute one-to-one speaking lesson for working professionals: run sheet with a session clock, fluency phrases, a 4-3-2 talk timer, role-plays and an 8-session plan.</p>
+      </div>
+      <a class="go" href="https://utsavkatwal668-spec.github.io/speaking-coaching/">Open lesson</a>
+    </section>
+
+    <section class="item" style="--c:var(--a1)">
+      <div>
+        <h2>A1 class on its own</h2>
+        <p>Just the A1 food and drinks class, for sending to beginner students.</p>
+        <p class="url">utsavkatwal668-spec.github.io/english-a1</p>
+      </div>
+      <a class="go" href="https://utsavkatwal668-spec.github.io/english-a1/">Open A1</a>
+    </section>
+  </div>
+
+  <footer>Bookmark this page: utsavkatwal668-spec.github.io</footer>
+</div>
+</body>
+</html>
