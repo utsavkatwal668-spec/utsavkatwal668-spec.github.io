@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Little English · 小小英语</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap">
+<style>
+:root{--bg:#ffd91a;--ink:#1a1446;--card:#fff;--line:#1a1446;--sun:#ff8a00;--sky:#0057ff;--leaf:#00a650;--berry:#e6003a;--muted:#3d3670;
+ --f:"Baloo 2","Comic Sans MS","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:18px;line-height:1.4}
+.wrap{max-width:860px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left)) 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(1.7rem,6vw,2.6rem);margin:0;line-height:1.1}
+h1 small{display:block;font-size:.5em;color:var(--muted);font-weight:600}
+.stars{background:var(--card);border:4px solid var(--ink);border-radius:999px;padding:4px 16px;font-weight:800;font-size:1.3rem}
+a.home{color:var(--muted);font-size:.9rem}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin:18px 0}
+.topic{background:var(--card);border:4px solid var(--line);border-radius:22px;padding:12px 6px;text-align:center;font-weight:800}
+.topic .p{font-size:2.6rem;display:block;line-height:1.2}
+.topic small{display:block;color:var(--muted);font-weight:600}
+.topic small{color:inherit;opacity:.9}
+.topic:nth-child(8n+1){background:#e6003a;color:#fff}.topic:nth-child(8n+2){background:#0057ff;color:#fff}
+.topic:nth-child(8n+3){background:#00a650;color:#fff}.topic:nth-child(8n+4){background:#ff8a00;color:#1a1446}
+.topic:nth-child(8n+5){background:#8a2be2;color:#fff}.topic:nth-child(8n+6){background:#00c2d1;color:#1a1446}
+.topic:nth-child(8n+7){background:#ff5fa8;color:#1a1446}.topic:nth-child(8n+8){background:#fff;color:#1a1446}
+.topic[aria-pressed="true"]{outline:6px solid #fff;outline-offset:-10px;transform:scale(1.06);box-shadow:0 6px 0 var(--ink)}
+.modes{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.mode{flex:1 1 150px;border:4px solid var(--ink);border-radius:18px;padding:12px;font-weight:800;font-size:1.15rem;color:#fff;background:var(--muted);opacity:.6}
+.mode[aria-pressed="true"]{opacity:1;box-shadow:0 5px 0 var(--ink)}
+.mode:nth-child(1){background:var(--leaf)}.mode:nth-child(2){background:var(--sky)}.mode:nth-child(3){background:var(--berry)}
+.mode small{display:block;font-weight:600;font-size:.8rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{background:var(--card);border:4px solid var(--line);border-radius:24px;padding:14px 8px;text-align:center;min-height:170px;box-shadow:0 5px 0 var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.card:active{transform:scale(.96)}
+.pic{font-size:4.2rem;line-height:1.15}
+.sw{width:84px;height:84px;border-radius:50%;border:4px solid rgba(0,0,0,.15);display:inline-block}
+.num{font-size:4rem;font-weight:800;color:var(--sky);line-height:1}
+.dots{font-size:.8rem;letter-spacing:2px;color:var(--berry);max-width:110px;line-height:1.1}
+.en{font-weight:800;font-size:1.5rem}
+.zh{color:var(--muted);font-size:1rem;font-weight:600}
+.zh i{font-style:normal;font-size:.85em;margin-left:4px}
+.nozh .zh{visibility:hidden}
+.ask{display:flex;align-items:center;gap:12px;background:var(--card);border:4px solid var(--ink);border-radius:22px;padding:10px 16px;margin-bottom:14px;font-weight:800;font-size:1.4rem}
+.say{border:3px solid var(--ink);background:var(--sun);border-radius:50%;width:58px;height:58px;font-size:1.6rem;flex:none}
+.find{grid-template-columns:repeat(3,1fr)}
+.card.ok{border-color:var(--ink);background:#5dff9a}
+.card.no{background:#ffb3c4;animation:shake .35s}
+.mem{grid-template-columns:repeat(4,1fr)}
+.mem .card{min-height:120px;padding:6px}
+.mem .card .pic{font-size:3rem}.mem .card .sw{width:60px;height:60px}.mem .card .num{font-size:3rem}
+.mem .card.down{background:var(--sky)}
+.mem .card.down>*{visibility:hidden}
+.mem .card.done{background:#5dff9a}
+.win{text-align:center;background:var(--card);border:4px solid var(--ink);border-radius:26px;padding:26px 14px}
+.win .big{font-size:4rem}
+.btn{border:0;background:var(--leaf);color:#fff;font-weight:800;font-size:1.2rem;border-radius:16px;padding:10px 22px;margin-top:10px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.chip{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 14px;font-size:.95rem;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+details{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:12px 16px;margin-top:26px;font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.6}
+summary{font-family:var(--f);font-weight:800;font-size:1.15rem;cursor:pointer}
+details h3{font-family:var(--f);margin:14px 0 4px}
+details table{border-collapse:collapse;width:100%}
+details td{border-top:1px solid var(--line);padding:6px 8px 6px 0;vertical-align:top}
+details td:first-child{white-space:nowrap;font-weight:700;color:var(--sky)}
+.tw{overflow-x:auto}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media (max-width:480px){.find{gap:8px}.find .card{min-height:130px}.find .pic{font-size:3.2rem}.mem{gap:8px}.mem .card{min-height:92px}.mem .card .pic{font-size:2.3rem}}
+@media (prefers-reduced-motion:reduce){.card.no{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Little English <small>小小英语 · for ages 4–6</small></h1>
+    <div class="stars" aria-live="polite">⭐ <span id="st">0</span></div>
+  </header>
+  <a class="home" href="./">← All lessons</a>
+
+  <div class="topics" id="topics"></div>
+  <div class="modes" id="modes">
+    <button class="mode" data-m="learn">👆 Tap &amp; listen<small>点一点，听一听</small></button>
+    <button class="mode" data-m="find">👂 Find it!<small>听一听，找一找</small></button>
+    <button class="mode" data-m="mem">🃏 Match pairs<small>翻翻乐</small></button>
+  </div>
+  <main id="out"></main>
+  <div class="tools">
+    <button class="chip" id="zhsay" aria-pressed="true">🔊 说中文 Say the Chinese too</button>
+    <button class="chip" id="zhshow" aria-pressed="true">字 Show Chinese words</button>
+    <button class="chip" id="reset">⭐ Reset stars</button>
+  </div>
+
+  <details>
+    <summary>For grown-ups · 给家长和老师</summary>
+    <h3>How to use this page · 使用方法</h3>
+    <p>A five-year-old learns by listening, moving and playing, not by reading. Sit together, let the child tap, and say every word out loud with them. Keep it short: 15–20 minutes is enough, three or four times a week. One topic per session.<br>
+    五岁的孩子靠听、动和玩来学，不靠认字。陪孩子一起点，一起大声说。每次 15–20 分钟，每周三四次，每次只学一个主题。</p>
+    <h3>A 20-minute lesson · 20 分钟课堂流程</h3>
+    <div class="tw"><table>
+      <tr><td>2 min</td><td><b>Hello song and wave.</b> Same song every time, so the child knows English time has started.<br>每次唱同一首问候歌，让孩子知道“英语时间”开始了。</td></tr>
+      <tr><td>5 min</td><td><b>Tap &amp; listen.</b> Tap each picture, listen, repeat together three times: loud, quiet, then silly voice.<br>点图片，听，跟读三遍：大声、小声、搞怪的声音。</td></tr>
+      <tr><td>4 min</td><td><b>Move.</b> Act the words: jump like a rabbit, touch your nose, show three fingers, find something red in the room.<br>动起来：学兔子跳，摸鼻子，伸三个手指，在房间里找红色的东西。</td></tr>
+      <tr><td>5 min</td><td><b>Find it!</b> The child listens and taps. Praise every try. Each right answer wins a star.<br>听一听，找一找。每次尝试都表扬，答对得一颗星。</td></tr>
+      <tr><td>3 min</td><td><b>Match pairs.</b> Say the word each time a card turns over.<br>翻翻乐：每翻一张牌就说出单词。</td></tr>
+      <tr><td>1 min</td><td><b>Goodbye song, count the stars.</b><br>唱再见歌，数一数今天的星星。</td></tr>
+    </table></div>
+    <h3>Tips · 小建议</h3>
+    <ul>
+      <li>Don't correct pronunciation directly. Just say the word again clearly and smile. 不要直接纠正发音，清楚地再说一遍就好。</li>
+      <li>Use full short sentences once the words are easy: “It's a cat.” “I see a red apple.” “Three bananas.” 单词熟了以后，用短句：It's a cat.</li>
+      <li>Songs that fit these topics (search by name): Head, Shoulders, Knees and Toes · Old MacDonald Had a Farm · Five Little Ducks · Baby Shark (family words) · the Rainbow Colours song. 可以配合这些儿歌。</li>
+      <li>No voice? The page uses your device's built-in English voice. Turn the sound up, and try Chrome or Edge if you hear nothing. 没有声音时请调大音量，或换用 Chrome、Edge 浏览器。</li>
+      <li>You can hide the Chinese words or turn off the Chinese voice with the buttons above once the child knows the topic. 孩子熟悉后，可以关掉中文。</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+const T={
+animals:{en:"Animals",zh:"动物",p:"🐶",q:"Where is the",items:[["cat","猫","māo","🐱"],["dog","狗","gǒu","🐶"],["rabbit","兔子","tùzi","🐰"],["bird","鸟","niǎo","🐦"],["fish","鱼","yú","🐟"],["duck","鸭子","yāzi","🦆"],["panda","熊猫","xióngmāo","🐼"],["tiger","老虎","lǎohǔ","🐯"],["monkey","猴子","hóuzi","🐵"],["elephant","大象","dàxiàng","🐘"]]},
+colours:{en:"Colours",zh:"颜色",p:"🌈",q:"Where is",items:[["red","红色","hóngsè","#e63946"],["yellow","黄色","huángsè","#ffd60a"],["blue","蓝色","lánsè","#2a6ad6"],["green","绿色","lǜsè","#2ec27e"],["orange","橙色","chéngsè","#ff8c1a"],["pink","粉色","fěnsè","#ff8fc7"],["purple","紫色","zǐsè","#8e5bd6"],["black","黑色","hēisè","#1b1b1b"],["white","白色","báisè","#ffffff"],["brown","棕色","zōngsè","#8a5a33"]]},
+numbers:{en:"Numbers",zh:"数字",p:"🔢",q:"Where is number",items:[["one","一","yī",1],["two","二","èr",2],["three","三","sān",3],["four","四","sì",4],["five","五","wǔ",5],["six","六","liù",6],["seven","七","qī",7],["eight","八","bā",8],["nine","九","jiǔ",9],["ten","十","shí",10]]},
+fruit:{en:"Fruit",zh:"水果",p:"🍎",q:"Where is the",items:[["apple","苹果","píngguǒ","🍎"],["banana","香蕉","xiāngjiāo","🍌"],["orange","橙子","chéngzi","🍊"],["grapes","葡萄","pútao","🍇"],["watermelon","西瓜","xīguā","🍉"],["strawberry","草莓","cǎoméi","🍓"],["pear","梨","lí","🍐"],["peach","桃子","táozi","🍑"]]},
+body:{en:"My body",zh:"身体",p:"👀",q:"Where is the",items:[["eye","眼睛","yǎnjing","👁️"],["ear","耳朵","ěrduo","👂"],["nose","鼻子","bízi","👃"],["mouth","嘴巴","zuǐba","👄"],["hand","手","shǒu","✋"],["foot","脚","jiǎo","🦶"],["tooth","牙齿","yáchǐ","🦷"],["leg","腿","tuǐ","🦵"]]},
+family:{en:"Family",zh:"家人",p:"👨‍👩‍👧",q:"Where is",items:[["mummy","妈妈","māma","👩"],["daddy","爸爸","bàba","👨"],["brother","哥哥 / 弟弟","gēge / dìdi","👦"],["sister","姐姐 / 妹妹","jiějie / mèimei","👧"],["baby","宝宝","bǎobao","👶"],["grandma","奶奶","nǎinai","👵"],["grandpa","爷爷","yéye","👴"]]},
+toys:{en:"Toys",zh:"玩具",p:"🧸",q:"Where is the",items:[["ball","球","qiú","⚽"],["teddy bear","小熊","xiǎo xióng","🧸"],["car","小汽车","xiǎo qìchē","🚗"],["train","火车","huǒchē","🚂"],["kite","风筝","fēngzheng","🪁"],["balloon","气球","qìqiú","🎈"],["robot","机器人","jīqìrén","🤖"],["book","书","shū","📖"]]},
+food:{en:"Food",zh:"食物",p:"🍚",q:"Where is the",items:[["rice","米饭","mǐfàn","🍚"],["noodles","面条","miàntiáo","🍜"],["egg","鸡蛋","jīdàn","🥚"],["milk","牛奶","niúnǎi","🥛"],["bread","面包","miànbāo","🍞"],["dumpling","饺子","jiǎozi","🥟"],["cake","蛋糕","dàngāo","🍰"],["water","水","shuǐ","💧"]]}
+};
+const $=s=>document.querySelector(s),out=$("#out");
+let topic="animals",mode="learn",stars=0,zhSay=true,round=0,target=null,lock=false,open=[];
+try{stars=+localStorage.getItem("kidStars")||0}catch(e){}
+const setStars=n=>{stars=n;$("#st").textContent=n;try{localStorage.setItem("kidStars",n)}catch(e){}};
+const mix=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+function speak(t,lang,rate){try{const u=new SpeechSynthesisUtterance(t);u.lang=lang||"en-GB";u.rate=rate||.8;u.pitch=1.15;speechSynthesis.speak(u)}catch(e){}}
+function say(t,zh){try{speechSynthesis.cancel()}catch(e){}speak(t);if(zh&&zhSay)speak(zh.split(" / ")[0],"zh-CN",.9)}
+const pic=it=>typeof it[3]==="number"?`<span class="num">${it[3]}</span><span class="dots">${"●".repeat(it[3])}</span>`:String(it[3])[0]==="#"?`<span class="sw" style="background:${it[3]}"></span>`:`<span class="pic">${it[3]}</span>`;
+const words=it=>`<span class="en">${it[0]}</span><span class="zh">${it[1]}<i>${it[2]}</i></span>`;
+function learn(){out.innerHTML=`<div class="grid">${T[topic].items.map((it,i)=>`<button class="card" data-i="${i}">${pic(it)}${words(it)}</button>`).join("")}</div>`}
+function ask(){const t=T[topic];say(`${t.q} ${target[0]}?`)}
+function find(){
+  const t=T[topic];
+  if(round>=6){out.innerHTML=`<div class="win"><div class="big">🎉⭐🎉</div><div class="en">Great job! 太棒了！</div><p>You have ${stars} stars. 你有 ${stars} 颗星星。</p><button class="btn" data-act="again">Play again 再玩一次</button></div>`;say("Great job!");return}
+  target=mix(t.items.filter(x=>x!==target))[0];
+  const opts=mix([target,...mix(t.items.filter(x=>x!==target)).slice(0,2)]);
+  out.innerHTML=`<div class="ask"><button class="say" data-act="ask" aria-label="Hear it again">🔊</button><span>${t.q} … ? <span class="zh" style="font-size:.7em">${round+1} / 6</span></span></div>
+  <div class="grid find">${opts.map(it=>`<button class="card" data-k="${it[0]}">${pic(it)}</button>`).join("")}</div>`;
+  lock=false;ask();
+}
+function mem(){
+  const pairs=mix(T[topic].items).slice(0,4),deck=mix([...pairs,...pairs]);open=[];lock=false;
+  out.innerHTML=`<div class="grid mem">${deck.map(it=>`<button class="card down" data-k="${it[0]}" data-zh="${it[1]}">${pic(it)}</button>`).join("")}</div>`;
+}
+function show(){
+  document.querySelectorAll(".topic").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===topic));
+  document.querySelectorAll(".mode").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===mode));
+  round=0;target=null;({learn,find,mem})[mode]();
+}
+$("#topics").innerHTML=Object.entries(T).map(([k,t])=>`<button class="topic" data-t="${k}"><span class="p">${t.p}</span>${t.en}<small>${t.zh}</small></button>`).join("");
+$("#topics").addEventListener("click",e=>{const b=e.target.closest(".topic");if(!b)return;topic=b.dataset.t;say(T[topic].en,T[topic].zh);show()});
+$("#modes").addEventListener("click",e=>{const b=e.target.closest(".mode");if(!b)return;mode=b.dataset.m;show()});
+$("#zhsay").onclick=e=>{zhSay=!zhSay;e.currentTarget.setAttribute("aria-pressed",zhSay)};
+$("#zhshow").onclick=e=>{const off=document.body.classList.toggle("nozh");e.currentTarget.setAttribute("aria-pressed",!off)};
+$("#reset").onclick=()=>setStars(0);
+out.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.act==="ask"){ask();return}
+  if(b.dataset.act==="again"){show();return}
+  if(mode==="learn"){const it=T[topic].items[b.dataset.i];say(it[0],it[1]);return}
+  if(mode==="find"){if(lock)return;
+    if(b.dataset.k===target[0]){lock=true;b.classList.add("ok");b.insertAdjacentHTML("beforeend",words(target));setStars(stars+1);say(`Yes! ${target[0]}!`,target[1]);round++;setTimeout(find,2300)}
+    else{b.classList.remove("no");void b.offsetWidth;b.classList.add("no");say("Try again!")}
+    return}
+  if(mode==="mem"){if(lock||!b.classList.contains("down"))return;
+    b.classList.remove("down");say(b.dataset.k);open.push(b);
+    if(open.length===2){lock=true;const [x,y]=open;open=[];
+      if(x.dataset.k===y.dataset.k){setTimeout(()=>{x.classList.add("done");y.classList.add("done");lock=false;
+        if(!out.querySelector(".card:not(.done)")){setStars(stars+3);out.insertAdjacentHTML("beforeend",`<div class="win" style="grid-column:1/-1;margin-top:14px"><div class="big">🎉</div><div class="en">You did it! +3 ⭐</div><button class="btn" data-act="again">Play again 再玩一次</button></div>`);say("You did it!")}},500)}
+      else setTimeout(()=>{x.classList.add("down");y.classList.add("down");lock=false},1100)}
+  }
+});
+setStars(stars);show();
+</script>
+</body>
+</html>
