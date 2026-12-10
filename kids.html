@@ -38,6 +38,7 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
 .solo{max-width:300px;margin:0 auto}.solo .card{width:100%;min-height:220px}.solo .pic{font-size:6rem}
 .movec{text-align:center;background:var(--card);border:4px solid var(--ink);border-radius:26px;padding:20px 12px;box-shadow:0 5px 0 var(--ink)}.movec .pic{font-size:7rem;display:block}.movec .en{font-size:2rem;display:block}
 .small .card{min-height:110px;box-shadow:none}.small .pic{font-size:2.6rem}.small .num{font-size:2.6rem}.small .sw{width:54px;height:54px}.small .dots{display:none}
+.st{display:block;margin-top:4px;background:var(--bg);border:2px solid var(--ink);border-radius:10px;padding:1px 8px;font-weight:800;font-size:1rem}.nost .st{display:none}
 .lab{font-weight:800;margin:14px 0 6px}
 .mode small{display:block;font-weight:600;font-size:.8rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
@@ -99,7 +100,7 @@ details td:first-child{white-space:nowrap;font-weight:700;color:var(--sky)}
   </div>
   <main id="out"></main>
   <div class="tools">
-    <button class="chip" id="sent" aria-pressed="false">💬 Say a sentence 说句子</button>
+    <button class="chip" id="sent" aria-pressed="true">💬 Say a sentence 说句子</button>
     <button class="chip" id="zhsay" aria-pressed="true">🔊 说中文 Say the Chinese too</button>
     <button class="chip" id="zhshow" aria-pressed="true">字 Show Chinese words</button>
     <button class="chip" id="reset">⭐ Reset stars</button>
@@ -157,7 +158,7 @@ shapes:{en:"Shapes",zh:"形状",p:"🔺",q:"Where is the",s:"It's {a} {w}.",item
 const SENT={animals:"It's {a} {w}.",colours:"It's {w}.",numbers:"Number {w}.",fruit:"Yummy! {w}!",body:"This is my {w}.",family:"This is my {w}.",toys:"I have {a} {w}.",food:"Yummy! {w}!"};
 const sent=it=>(T[topic].s||SENT[topic]).replace("{a}",/^[aeiou]/i.test(it[0])?"an":"a").replace("{w}",it[0]);
 const MOVES=[["Jump!","跳一跳","🤸"],["Clap your hands!","拍拍手","👏"],["Touch your nose!","摸摸鼻子","👃"],["Touch your ears!","摸摸耳朵","👂"],["Stand up!","站起来","🧍"],["Sit down!","坐下","🪑"],["Turn around!","转个圈","🔄"],["Run on the spot!","原地跑","🏃"],["Hop like a rabbit!","学兔子跳","🐰"],["Roar like a tiger!","学老虎叫","🐯"],["Swim like a fish!","学小鱼游","🐟"],["Fly like a bird!","学小鸟飞","🐦"],["Walk like a duck!","学鸭子走","🦆"],["Show me five fingers!","伸出五个手指","🖐️"],["Show me two fingers!","伸出两个手指","✌️"],["Touch something red!","摸一个红色的东西","🔴"],["Touch something blue!","摸一个蓝色的东西","🔵"],["Touch something yellow!","摸一个黄色的东西","🟡"],["Wave hello!","挥手说你好","👋"],["Go to sleep!","睡觉","😴"],["Wake up!","起床","⏰"],["Stomp your feet!","跺跺脚","🦶"],["Eat a banana!","吃香蕉","🍌"],["Drink some milk!","喝牛奶","🥛"],["Dance!","跳舞","💃"],["Give me a high five!","击个掌","🙌"]];
-let asked=null,mv=null,sentOn=false;
+let asked=null,mv=null,sentOn=true;
 const $=s=>document.querySelector(s),out=$("#out");
 let topic="animals",mode="learn",stars=0,zhSay=true,round=0,target=null,lock=false,open=[];
 try{stars=+localStorage.getItem("kidStars")||0}catch(e){}
@@ -167,7 +168,7 @@ function speak(t,lang,rate){try{const u=new SpeechSynthesisUtterance(t);u.lang=l
 function say(t,zh){try{speechSynthesis.cancel()}catch(e){}speak(t);if(zh&&zhSay)speak(zh.split(" / ")[0],"zh-CN",.9)}
 const pic=it=>typeof it[3]==="number"?`<span class="num">${it[3]}</span><span class="dots">${"●".repeat(it[3])}</span>`:String(it[3])[0]==="#"?`<span class="sw" style="background:${it[3]}"></span>`:`<span class="pic">${it[3]}</span>`;
 const words=it=>`<span class="en">${it[0]}</span><span class="zh">${it[1]}<i>${it[2]}</i></span>`;
-function learn(){out.innerHTML=`<div class="grid">${T[topic].items.map((it,i)=>`<button class="card" data-i="${i}">${pic(it)}${words(it)}</button>`).join("")}</div>`}
+function learn(){out.innerHTML=`<div class="grid">${T[topic].items.map((it,i)=>`<button class="card" data-i="${i}">${pic(it)}${words(it)}<span class="st">${sent(it)}</span></button>`).join("")}</div>`}
 function ask(){const t=T[topic];say(`${t.q} ${target[0]}?`)}
 function find(){
   const t=T[topic];
@@ -219,7 +220,7 @@ function show(){
 $("#topics").innerHTML=Object.entries(T).map(([k,t])=>`<button class="topic" data-t="${k}"><span class="p">${t.p}</span>${t.en}<small>${t.zh}</small></button>`).join("");
 $("#topics").addEventListener("click",e=>{const b=e.target.closest(".topic");if(!b)return;topic=b.dataset.t;say(T[topic].en,T[topic].zh);show()});
 $("#modes").addEventListener("click",e=>{const b=e.target.closest(".mode");if(!b)return;mode=b.dataset.m;show()});
-$("#sent").onclick=e=>{sentOn=!sentOn;e.currentTarget.setAttribute("aria-pressed",sentOn)};
+$("#sent").onclick=e=>{sentOn=!sentOn;document.body.classList.toggle("nost",!sentOn);e.currentTarget.setAttribute("aria-pressed",sentOn)};
 $("#zhsay").onclick=e=>{zhSay=!zhSay;e.currentTarget.setAttribute("aria-pressed",zhSay)};
 $("#zhshow").onclick=e=>{const off=document.body.classList.toggle("nozh");e.currentTarget.setAttribute("aria-pressed",!off)};
 $("#reset").onclick=()=>setStars(0);
@@ -241,7 +242,7 @@ out.addEventListener("click",e=>{
     return}
   if(mode==="learn"){const it=T[topic].items[b.dataset.i];say(it[0],it[1]);if(sentOn)speak(sent(it));return}
   if(mode==="find"){if(lock)return;
-    if(b.dataset.k===target[0]){lock=true;b.classList.add("ok");b.insertAdjacentHTML("beforeend",words(target));setStars(stars+1);say(`Yes! ${target[0]}!`,target[1]);round++;setTimeout(find,2300)}
+    if(b.dataset.k===target[0]){lock=true;b.classList.add("ok");b.insertAdjacentHTML("beforeend",words(target));setStars(stars+1);say(`Yes! ${target[0]}!`,target[1]);if(sentOn)speak(sent(target));round++;setTimeout(find,sentOn?3800:2300)}
     else{b.classList.remove("no");void b.offsetWidth;b.classList.add("no");say("Try again!")}
     return}
   if(mode==="mem"){if(lock||!b.classList.contains("down"))return;
