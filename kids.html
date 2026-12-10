@@ -33,6 +33,12 @@ button:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
 .mode{flex:1 1 150px;border:4px solid var(--ink);border-radius:18px;padding:12px;font-weight:800;font-size:1.15rem;color:#fff;background:var(--muted);opacity:.6}
 .mode[aria-pressed="true"]{opacity:1;box-shadow:0 5px 0 var(--ink)}
 .mode:nth-child(1){background:var(--leaf)}.mode:nth-child(2){background:var(--sky)}.mode:nth-child(3){background:var(--berry)}
+.mode:nth-child(4){background:#8a2be2}.mode:nth-child(5){background:#ff8a00;color:#1a1446}.mode:nth-child(6){background:#00a6b8}
+.yn{display:flex;gap:14px;margin-top:14px}.yn button{flex:1;border:4px solid var(--ink);border-radius:22px;font-size:2.4rem;font-weight:800;padding:14px;color:#fff;box-shadow:0 5px 0 var(--ink)}.yn .y{background:var(--leaf)}.yn .n{background:var(--berry)}
+.solo{max-width:300px;margin:0 auto}.solo .card{width:100%;min-height:220px}.solo .pic{font-size:6rem}
+.movec{text-align:center;background:var(--card);border:4px solid var(--ink);border-radius:26px;padding:20px 12px;box-shadow:0 5px 0 var(--ink)}.movec .pic{font-size:7rem;display:block}.movec .en{font-size:2rem;display:block}
+.small .card{min-height:110px;box-shadow:none}.small .pic{font-size:2.6rem}.small .num{font-size:2.6rem}.small .sw{width:54px;height:54px}.small .dots{display:none}
+.lab{font-weight:800;margin:14px 0 6px}
 .mode small{display:block;font-weight:600;font-size:.8rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
 .card{background:var(--card);border:4px solid var(--line);border-radius:24px;padding:14px 8px;text-align:center;min-height:170px;box-shadow:0 5px 0 var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
@@ -87,9 +93,13 @@ details td:first-child{white-space:nowrap;font-weight:700;color:var(--sky)}
     <button class="mode" data-m="learn">👆 Tap &amp; listen<small>点一点，听一听</small></button>
     <button class="mode" data-m="find">👂 Find it!<small>听一听，找一找</small></button>
     <button class="mode" data-m="mem">🃏 Match pairs<small>翻翻乐</small></button>
+    <button class="mode" data-m="yn">✅ Yes or no?<small>对不对</small></button>
+    <button class="mode" data-m="miss">🙈 What's missing?<small>少了什么</small></button>
+    <button class="mode" data-m="move">🤸 Move!<small>动一动</small></button>
   </div>
   <main id="out"></main>
   <div class="tools">
+    <button class="chip" id="sent" aria-pressed="false">💬 Say a sentence 说句子</button>
     <button class="chip" id="zhsay" aria-pressed="true">🔊 说中文 Say the Chinese too</button>
     <button class="chip" id="zhshow" aria-pressed="true">字 Show Chinese words</button>
     <button class="chip" id="reset">⭐ Reset stars</button>
@@ -98,17 +108,25 @@ details td:first-child{white-space:nowrap;font-weight:700;color:var(--sky)}
   <details>
     <summary>For grown-ups · 给家长和老师</summary>
     <h3>How to use this page · 使用方法</h3>
-    <p>A five-year-old learns by listening, moving and playing, not by reading. Sit together, let the child tap, and say every word out loud with them. Keep it short: 15–20 minutes is enough, three or four times a week. One topic per session.<br>
-    五岁的孩子靠听、动和玩来学，不靠认字。陪孩子一起点，一起大声说。每次 15–20 分钟，每周三四次，每次只学一个主题。</p>
-    <h3>A 20-minute lesson · 20 分钟课堂流程</h3>
+    <p>A five-year-old learns by listening, moving and playing, not by reading. Sit together, let the child tap, and say every word out loud with them. Keep it short: A full lesson is about 40 minutes with lots of movement; at home, 15–20 minutes is enough. One topic per session.<br>
+    五岁的孩子靠听、动和玩来学，不靠认字。陪孩子一起点，一起大声说。一节课约 40 分钟，要多活动；在家每次 15–20 分钟就够，每次只学一个主题。</p>
+    <h3>A 40-minute lesson · 40 分钟课堂流程</h3>
     <div class="tw"><table>
-      <tr><td>2 min</td><td><b>Hello song and wave.</b> Same song every time, so the child knows English time has started.<br>每次唱同一首问候歌，让孩子知道“英语时间”开始了。</td></tr>
-      <tr><td>5 min</td><td><b>Tap &amp; listen.</b> Tap each picture, listen, repeat together three times: loud, quiet, then silly voice.<br>点图片，听，跟读三遍：大声、小声、搞怪的声音。</td></tr>
-      <tr><td>4 min</td><td><b>Move.</b> Act the words: jump like a rabbit, touch your nose, show three fingers, find something red in the room.<br>动起来：学兔子跳，摸鼻子，伸三个手指，在房间里找红色的东西。</td></tr>
-      <tr><td>5 min</td><td><b>Find it!</b> The child listens and taps. Praise every try. Each right answer wins a star.<br>听一听，找一找。每次尝试都表扬，答对得一颗星。</td></tr>
-      <tr><td>3 min</td><td><b>Match pairs.</b> Say the word each time a card turns over.<br>翻翻乐：每翻一张牌就说出单词。</td></tr>
-      <tr><td>1 min</td><td><b>Goodbye song, count the stars.</b><br>唱再见歌，数一数今天的星星。</td></tr>
+      <tr><td>3 min</td><td><b>Hello song and wave.</b> Same song every time. Ask “How are you?” and teach “I'm happy!”<br>每次唱同一首问候歌。问 How are you? 教 I'm happy!</td></tr>
+      <tr><td>3 min</td><td><b>Review.</b> Open last lesson's topic and play Yes or no? for one round.<br>复习上节课的主题，玩一轮“对不对”。</td></tr>
+      <tr><td>7 min</td><td><b>Tap &amp; listen (new topic).</b> Tap each picture and repeat three times: loud, quiet, silly voice. Then turn on “Say a sentence”.<br>新主题：点图片跟读三遍（大声、小声、搞怪），然后打开“说句子”。</td></tr>
+      <tr><td>5 min</td><td><b>Move!</b> Do 8–10 actions together. Stand up and really do them.<br>“动一动”：一起做 8–10 个动作，要真的站起来做。</td></tr>
+      <tr><td>6 min</td><td><b>Find it!</b> Ten rounds. Praise every try.<br>“找一找”十轮，每次尝试都表扬。</td></tr>
+      <tr><td>5 min</td><td><b>What's missing?</b> The child names all four pictures before you hide one.<br>“少了什么”：藏之前让孩子把四张图都说一遍。</td></tr>
+      <tr><td>5 min</td><td><b>Match pairs.</b> Six pairs. Say the word each time a card turns over.<br>“翻翻乐”六对，每翻一张就说单词。</td></tr>
+      <tr><td>4 min</td><td><b>Draw and say.</b> The child draws one thing from today and tells you: “It's a …”.<br>画一画今天学的一样东西，说 It's a …</td></tr>
+      <tr><td>2 min</td><td><b>Goodbye song, count the stars.</b><br>唱再见歌，用英语数一数今天的星星。</td></tr>
     </table></div>
+    <p>Lesson finished early? Play Move! again (children never tire of it), swap roles so the child is the teacher and you tap, or go on a “treasure hunt” around the room for things in today's topic.<br>
+    提前上完了？再玩“动一动”，让孩子当老师、你来点，或者在房间里“寻宝”找今天学的东西。</p>
+    <h3>13-week plan · 13 周计划</h3>
+    <p>One topic a week, three or four short sessions: Animals → Colours → Numbers → Fruit → My body → Family → Toys → Food → Actions → Clothes → Things that go → Weather → Shapes. Start every session with five minutes of the topic before.<br>
+    每周一个主题，每周三四次。每次先用五分钟复习上一个主题。</p>
     <h3>Tips · 小建议</h3>
     <ul>
       <li>Don't correct pronunciation directly. Just say the word again clearly and smile. 不要直接纠正发音，清楚地再说一遍就好。</li>
@@ -129,8 +147,17 @@ fruit:{en:"Fruit",zh:"水果",p:"🍎",q:"Where is the",items:[["apple","苹果"
 body:{en:"My body",zh:"身体",p:"👀",q:"Where is the",items:[["eye","眼睛","yǎnjing","👁️"],["ear","耳朵","ěrduo","👂"],["nose","鼻子","bízi","👃"],["mouth","嘴巴","zuǐba","👄"],["hand","手","shǒu","✋"],["foot","脚","jiǎo","🦶"],["tooth","牙齿","yáchǐ","🦷"],["leg","腿","tuǐ","🦵"]]},
 family:{en:"Family",zh:"家人",p:"👨‍👩‍👧",q:"Where is",items:[["mummy","妈妈","māma","👩"],["daddy","爸爸","bàba","👨"],["brother","哥哥 / 弟弟","gēge / dìdi","👦"],["sister","姐姐 / 妹妹","jiějie / mèimei","👧"],["baby","宝宝","bǎobao","👶"],["grandma","奶奶","nǎinai","👵"],["grandpa","爷爷","yéye","👴"]]},
 toys:{en:"Toys",zh:"玩具",p:"🧸",q:"Where is the",items:[["ball","球","qiú","⚽"],["teddy bear","小熊","xiǎo xióng","🧸"],["car","小汽车","xiǎo qìchē","🚗"],["train","火车","huǒchē","🚂"],["kite","风筝","fēngzheng","🪁"],["balloon","气球","qìqiú","🎈"],["robot","机器人","jīqìrén","🤖"],["book","书","shū","📖"]]},
-food:{en:"Food",zh:"食物",p:"🍚",q:"Where is the",items:[["rice","米饭","mǐfàn","🍚"],["noodles","面条","miàntiáo","🍜"],["egg","鸡蛋","jīdàn","🥚"],["milk","牛奶","niúnǎi","🥛"],["bread","面包","miànbāo","🍞"],["dumpling","饺子","jiǎozi","🥟"],["cake","蛋糕","dàngāo","🍰"],["water","水","shuǐ","💧"]]}
+food:{en:"Food",zh:"食物",p:"🍚",q:"Where is the",items:[["rice","米饭","mǐfàn","🍚"],["noodles","面条","miàntiáo","🍜"],["egg","鸡蛋","jīdàn","🥚"],["milk","牛奶","niúnǎi","🥛"],["bread","面包","miànbāo","🍞"],["dumpling","饺子","jiǎozi","🥟"],["cake","蛋糕","dàngāo","🍰"],["water","水","shuǐ","💧"]]},
+actions:{en:"Actions",zh:"动作",p:"🤸",q:"Show me",s:"I can {w}.",items:[["run","跑","pǎo","🏃"],["jump","跳","tiào","🤸"],["walk","走","zǒu","🚶"],["swim","游泳","yóuyǒng","🏊"],["dance","跳舞","tiàowǔ","💃"],["sing","唱歌","chànggē","🎤"],["clap","拍手","pāishǒu","👏"],["sleep","睡觉","shuìjiào","😴"],["eat","吃","chī","😋"],["drink","喝","hē","🥤"]]},
+clothes:{en:"Clothes",zh:"衣服",p:"👕",q:"Where is the",s:"My {w}.",items:[["hat","帽子","màozi","🧢"],["shoes","鞋子","xiézi","👟"],["socks","袜子","wàzi","🧦"],["T-shirt","T恤","T xù","👕"],["dress","裙子","qúnzi","👗"],["trousers","裤子","kùzi","👖"],["coat","外套","wàitào","🧥"],["scarf","围巾","wéijīn","🧣"]]},
+vehicles:{en:"Things that go",zh:"交通工具",p:"🚌",q:"Where is the",s:"It's {a} {w}.",items:[["bus","公交车","gōngjiāochē","🚌"],["bike","自行车","zìxíngchē","🚲"],["plane","飞机","fēijī","✈️"],["boat","船","chuán","⛵"],["taxi","出租车","chūzūchē","🚕"],["truck","卡车","kǎchē","🚚"],["rocket","火箭","huǒjiàn","🚀"],["train","火车","huǒchē","🚂"]]},
+weather:{en:"Weather",zh:"天气",p:"☀️",q:"Where is",s:"It's {w}.",items:[["sunny","晴天","qíngtiān","☀️"],["rainy","下雨","xiàyǔ","🌧️"],["cloudy","多云","duōyún","☁️"],["windy","刮风","guāfēng","🌬️"],["snowy","下雪","xiàxuě","❄️"],["hot","热","rè","🥵"],["cold","冷","lěng","🥶"]]},
+shapes:{en:"Shapes",zh:"形状",p:"🔺",q:"Where is the",s:"It's {a} {w}.",items:[["circle","圆形","yuánxíng","⚫"],["square","正方形","zhèngfāngxíng","🟥"],["triangle","三角形","sānjiǎoxíng","🔺"],["star","星星","xīngxing","⭐"],["heart","爱心","àixīn","❤️"],["diamond","菱形","língxíng","🔷"],["moon","月亮","yuèliang","🌙"]]}
 };
+const SENT={animals:"It's {a} {w}.",colours:"It's {w}.",numbers:"Number {w}.",fruit:"Yummy! {w}!",body:"This is my {w}.",family:"This is my {w}.",toys:"I have {a} {w}.",food:"Yummy! {w}!"};
+const sent=it=>(T[topic].s||SENT[topic]).replace("{a}",/^[aeiou]/i.test(it[0])?"an":"a").replace("{w}",it[0]);
+const MOVES=[["Jump!","跳一跳","🤸"],["Clap your hands!","拍拍手","👏"],["Touch your nose!","摸摸鼻子","👃"],["Touch your ears!","摸摸耳朵","👂"],["Stand up!","站起来","🧍"],["Sit down!","坐下","🪑"],["Turn around!","转个圈","🔄"],["Run on the spot!","原地跑","🏃"],["Hop like a rabbit!","学兔子跳","🐰"],["Roar like a tiger!","学老虎叫","🐯"],["Swim like a fish!","学小鱼游","🐟"],["Fly like a bird!","学小鸟飞","🐦"],["Walk like a duck!","学鸭子走","🦆"],["Show me five fingers!","伸出五个手指","🖐️"],["Show me two fingers!","伸出两个手指","✌️"],["Touch something red!","摸一个红色的东西","🔴"],["Touch something blue!","摸一个蓝色的东西","🔵"],["Touch something yellow!","摸一个黄色的东西","🟡"],["Wave hello!","挥手说你好","👋"],["Go to sleep!","睡觉","😴"],["Wake up!","起床","⏰"],["Stomp your feet!","跺跺脚","🦶"],["Eat a banana!","吃香蕉","🍌"],["Drink some milk!","喝牛奶","🥛"],["Dance!","跳舞","💃"],["Give me a high five!","击个掌","🙌"]];
+let asked=null,mv=null,sentOn=false;
 const $=s=>document.querySelector(s),out=$("#out");
 let topic="animals",mode="learn",stars=0,zhSay=true,round=0,target=null,lock=false,open=[];
 try{stars=+localStorage.getItem("kidStars")||0}catch(e){}
@@ -144,25 +171,55 @@ function learn(){out.innerHTML=`<div class="grid">${T[topic].items.map((it,i)=>`
 function ask(){const t=T[topic];say(`${t.q} ${target[0]}?`)}
 function find(){
   const t=T[topic];
-  if(round>=6){out.innerHTML=`<div class="win"><div class="big">🎉⭐🎉</div><div class="en">Great job! 太棒了！</div><p>You have ${stars} stars. 你有 ${stars} 颗星星。</p><button class="btn" data-act="again">Play again 再玩一次</button></div>`;say("Great job!");return}
+  if(round>=10){out.innerHTML=`<div class="win"><div class="big">🎉⭐🎉</div><div class="en">Great job! 太棒了！</div><p>You have ${stars} stars. 你有 ${stars} 颗星星。</p><button class="btn" data-act="again">Play again 再玩一次</button></div>`;say("Great job!");return}
   target=mix(t.items.filter(x=>x!==target))[0];
   const opts=mix([target,...mix(t.items.filter(x=>x!==target)).slice(0,2)]);
-  out.innerHTML=`<div class="ask"><button class="say" data-act="ask" aria-label="Hear it again">🔊</button><span>${t.q} … ? <span class="zh" style="font-size:.7em">${round+1} / 6</span></span></div>
+  out.innerHTML=`<div class="ask"><button class="say" data-act="ask" aria-label="Hear it again">🔊</button><span>${t.q} … ? <span class="zh" style="font-size:.7em">${round+1} / 10</span></span></div>
   <div class="grid find">${opts.map(it=>`<button class="card" data-k="${it[0]}">${pic(it)}</button>`).join("")}</div>`;
   lock=false;ask();
 }
 function mem(){
-  const pairs=mix(T[topic].items).slice(0,4),deck=mix([...pairs,...pairs]);open=[];lock=false;
+  const pairs=mix(T[topic].items).slice(0,6),deck=mix([...pairs,...pairs]);open=[];lock=false;
   out.innerHTML=`<div class="grid mem">${deck.map(it=>`<button class="card down" data-k="${it[0]}" data-zh="${it[1]}">${pic(it)}</button>`).join("")}</div>`;
+}
+const win=(msg)=>{out.innerHTML=`<div class="win"><div class="big">🎉⭐🎉</div><div class="en">${msg} 太棒了！</div><p>You have ${stars} stars. 你有 ${stars} 颗星星。</p><button class="btn" data-act="again">Play again 再玩一次</button></div>`;say(msg)};
+function yn(){
+  if(round>=10)return win("Great job!");
+  const t=T[topic];target=mix(t.items.filter(x=>x!==target))[0];
+  asked=Math.random()<.5?target:mix(t.items.filter(x=>x!==target))[0];
+  out.innerHTML=`<div class="ask"><button class="say" data-act="askyn" aria-label="Hear it again">🔊</button><span>${asked[0]}? <span class="zh" style="font-size:.7em">${round+1} / 10</span></span></div>
+  <div class="solo"><div class="card">${pic(target)}</div></div><div class="yn"><button class="y" data-yn="1">✔ Yes</button><button class="n" data-yn="0">✖ No</button></div>`;
+  lock=false;say(asked[0]+"? Yes or no?");
+}
+function miss(){
+  if(round>=6)return win("Super!");
+  const four=mix(T[topic].items).slice(0,4);target=four[0];mv=four;
+  out.innerHTML=`<p class="lab">👀 Look and say! 看一看，说一说</p><div class="grid find" style="grid-template-columns:repeat(4,1fr)">${mix(four).map(it=>`<button class="card" data-look="${it[0]}" data-zh="${it[1]}">${pic(it)}<span class="en" style="font-size:1.1rem">${it[0]}</span></button>`).join("")}</div>
+  <div style="text-align:center"><button class="btn" data-act="hide">🙈 Ready! Hide one 藏起来</button></div>`;
+  lock=false;say("Look!");
+}
+function missAsk(){
+  const rest=mix(mv.filter(x=>x!==target)),opts=mix([target,...mix(T[topic].items.filter(x=>!mv.includes(x))).slice(0,2)]);
+  out.innerHTML=`<div class="ask"><button class="say" data-act="askmiss" aria-label="Hear it again">🔊</button><span>What's missing? <span class="zh" style="font-size:.7em">${round+1} / 6</span></span></div>
+  <div class="grid small" style="grid-template-columns:repeat(3,1fr)">${rest.map(it=>`<div class="card">${pic(it)}</div>`).join("")}</div>
+  <p class="lab">Which one is gone? 哪个不见了？</p><div class="grid find">${opts.map(it=>`<button class="card" data-k="${it[0]}">${pic(it)}</button>`).join("")}</div>`;
+  say("What's missing?");
+}
+function move(){
+  mv=mix(MOVES.filter(x=>x!==mv))[0];
+  out.innerHTML=`<div class="movec"><span class="pic">${mv[2]}</span><span class="en">${mv[0]}</span><span class="zh">${mv[1]}</span>
+  <div class="yn"><button class="n" style="background:var(--sun);color:var(--ink)" data-act="askmove">🔊</button><button class="y" data-act="moved">✔ Done!</button></div><p class="zh">${round} done · 已完成 ${round} 个</p></div>`;
+  say(mv[0],mv[1]);
 }
 function show(){
   document.querySelectorAll(".topic").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===topic));
   document.querySelectorAll(".mode").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===mode));
-  round=0;target=null;({learn,find,mem})[mode]();
+  const keep=round;round=0;target=null;({learn,find,mem,yn,miss,move})[mode]();
 }
 $("#topics").innerHTML=Object.entries(T).map(([k,t])=>`<button class="topic" data-t="${k}"><span class="p">${t.p}</span>${t.en}<small>${t.zh}</small></button>`).join("");
 $("#topics").addEventListener("click",e=>{const b=e.target.closest(".topic");if(!b)return;topic=b.dataset.t;say(T[topic].en,T[topic].zh);show()});
 $("#modes").addEventListener("click",e=>{const b=e.target.closest(".mode");if(!b)return;mode=b.dataset.m;show()});
+$("#sent").onclick=e=>{sentOn=!sentOn;e.currentTarget.setAttribute("aria-pressed",sentOn)};
 $("#zhsay").onclick=e=>{zhSay=!zhSay;e.currentTarget.setAttribute("aria-pressed",zhSay)};
 $("#zhshow").onclick=e=>{const off=document.body.classList.toggle("nozh");e.currentTarget.setAttribute("aria-pressed",!off)};
 $("#reset").onclick=()=>setStars(0);
@@ -170,7 +227,19 @@ out.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   if(b.dataset.act==="ask"){ask();return}
   if(b.dataset.act==="again"){show();return}
-  if(mode==="learn"){const it=T[topic].items[b.dataset.i];say(it[0],it[1]);return}
+  if(b.dataset.act==="askyn"){say(asked[0]+"? Yes or no?");return}
+  if(b.dataset.act==="askmiss"){say("What's missing?");return}
+  if(b.dataset.act==="askmove"){say(mv[0],mv[1]);return}
+  if(b.dataset.act==="moved"){setStars(stars+1);round++;say("Good!");setTimeout(move,700);return}
+  if(b.dataset.act==="hide"){missAsk();return}
+  if(b.dataset.look){say(b.dataset.look,b.dataset.zh);return}
+  if(b.dataset.yn){if(lock)return;lock=true;const right=(asked===target)===(b.dataset.yn==="1");const c=out.querySelector(".solo .card");c.classList.add(right?"ok":"no");c.insertAdjacentHTML("beforeend",words(target));
+    if(right){setStars(stars+1);say("Yes! "+target[0]+"!",target[1])}else say("Oops! It's "+target[0]+".",target[1]);round++;setTimeout(yn,2400);return}
+  if(mode==="miss"){if(lock)return;
+    if(b.dataset.k===target[0]){lock=true;b.classList.add("ok");b.insertAdjacentHTML("beforeend",words(target));setStars(stars+1);say("Yes! "+target[0]+"!",target[1]);round++;setTimeout(miss,2300)}
+    else{b.classList.remove("no");void b.offsetWidth;b.classList.add("no");say("Try again!")}
+    return}
+  if(mode==="learn"){const it=T[topic].items[b.dataset.i];say(it[0],it[1]);if(sentOn)speak(sent(it));return}
   if(mode==="find"){if(lock)return;
     if(b.dataset.k===target[0]){lock=true;b.classList.add("ok");b.insertAdjacentHTML("beforeend",words(target));setStars(stars+1);say(`Yes! ${target[0]}!`,target[1]);round++;setTimeout(find,2300)}
     else{b.classList.remove("no");void b.offsetWidth;b.classList.add("no");say("Try again!")}
